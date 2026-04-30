@@ -1,5 +1,7 @@
 ## AI Usage
 
+- I used GPT exclusively for this project
+
 - I used an idea ajacent to an idea created by AI, modified to be more relevant to Purdue and more specific to what I had in mind for this project
 - I knew I wanted to use Flask and I knew the API endpoints I wanted to create, I used AIs help to write some code snippets in the main app/db driver
 - AI helped me with frontend HTML design, as well as some code snippets/styling modifications
