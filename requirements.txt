@@ -1,0 +1,7 @@
+flask
+psycopg2-binary
+pg8000
+cloud-sql-python-connector
+google-cloud-secret-manager
+gunicorn
+python-dotenv

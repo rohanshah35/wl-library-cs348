@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Books - WLPL Librarian Book Manager{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Book Catalog</h1>
+
+{% if edit_book %}
+  <section class="card">
+    <h2>Edit Book</h2>
+    <form method="POST" action="{{ url_for('edit_book', book_id=edit_book[0]) }}">
+      <div class="form-grid">
+        <label>Title *
+          <input type="text" name="title" value="{{ edit_book[1] }}" required maxlength="200" />
+        </label>
+        <label>Author *
+          <input type="text" name="author" value="{{ edit_book[2] }}" required maxlength="100" />
+        </label>
+        <label>Genre
+          <input type="text" name="genre" value="{{ edit_book[3] or '' }}" maxlength="50" />
+        </label>
+        <label>Year
+          <input type="number" name="year" value="{{ edit_book[4] or '' }}" min="1000" max="2099" />
+        </label>
+        <label>Copies
+          <input type="number" name="copies" value="{{ edit_book[5] or 1 }}" min="0" />
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="{{ url_for('books') }}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </section>
+{% else %}
+  <section class="card">
+    <h2>Add New Book</h2>
+    <form method="POST" action="{{ url_for('add_book') }}">
+      <div class="form-grid">
+        <label>Title *
+          <input type="text" name="title" placeholder="Book title" required maxlength="200" />
+        </label>
+        <label>Author *
+          <input type="text" name="author" placeholder="Author name" required maxlength="100" />
+        </label>
+        <label>Genre
+          <input type="text" name="genre" placeholder="e.g. Fiction" maxlength="50" />
+        </label>
+        <label>Year
+          <input type="number" name="year" placeholder="e.g. 2023" min="1000" max="2099" />
+        </label>
+        <label>Copies
+          <input type="number" name="copies" value="1" min="0" />
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Add Book</button>
+      </div>
+    </form>
+  </section>
+{% endif %}
+
+<section class="card">
+  <h2>All Books <span class="badge">{{ books|length }}</span></h2>
+  {% if books %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Genre</th>
+          <th>Year</th>
+          <th>Copies</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for book in books %}
+        <tr {% if edit_book and edit_book[0] == book[0] %}class="row-highlight"{% endif %}>
+          <td>{{ book[0] }}</td>
+          <td>{{ book[1] }}</td>
+          <td>{{ book[2] }}</td>
+          <td>{{ book[3] or '—' }}</td>
+          <td>{{ book[4] or '—' }}</td>
+          <td>{{ book[5] }}</td>
+          <td class="actions">
+            <a href="{{ url_for('books', edit=book[0]) }}" class="btn btn-sm btn-secondary">Edit</a>
+            <form method="POST" action="{{ url_for('delete_book', book_id=book[0]) }}"
+                  onsubmit="return confirm('Delete «{{ book[1] }}»?');" style="display:inline">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="empty-msg">No books yet. Add one above!</p>
+  {% endif %}
+</section>
+{% endblock %}

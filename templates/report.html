@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Report - WLPL Librarian Book Manager{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Checkout Report</h1>
+
+<section class="card">
+  <h2>Filters</h2>
+  <form method="GET" action="{{ url_for('report') }}" class="filter-form">
+
+    <label>Genre
+      <select name="genre">
+        <option value="">All Genres</option>
+        {% for g in genres %}
+          <option value="{{ g }}" {% if g == selected_genre %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Year Published (min)
+      <input type="number" name="min_year" value="{{ min_year }}" placeholder="e.g. 1990" min="1000" max="2099" />
+    </label>
+
+    <label>Year Published (max)
+      <input type="number" name="max_year" value="{{ max_year }}" placeholder="e.g. 2024" min="1000" max="2099" />
+    </label>
+
+    <label>Status
+      <select name="status">
+        <option value="all"         {% if status == 'all' %}selected{% endif %}>All</option>
+        <option value="checked_out" {% if status == 'checked_out' %}selected{% endif %}>Checked Out</option>
+        <option value="returned"    {% if status == 'returned' %}selected{% endif %}>Returned</option>
+      </select>
+    </label>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">Apply Filters</button>
+      <a href="{{ url_for('report') }}" class="btn btn-secondary">Reset</a>
+    </div>
+
+  </form>
+</section>
+
+<section class="card">
+  <h2>Results <span class="badge">{{ results|length }}</span></h2>
+  {% if results %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Member</th>
+          <th>Checkout Date</th>
+          <th>Return Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in results %}
+        <tr>
+          <td>{{ row[0] }}</td>
+          <td>{{ row[1] }}</td>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+          <td>{{ row[4] if row[4] else '—' }}</td>
+          <td>
+            {% if row[4] %}
+              <span class="status-returned">Returned</span>
+            {% else %}
+              <span class="status-out">Checked Out</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="empty-msg">No checkout records match the selected filters.</p>
+  {% endif %}
+</section>
+{% endblock %}
